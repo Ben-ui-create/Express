@@ -4,10 +4,6 @@ import path from 'path';
 import cookieParser from 'cookie-parser';
 import logger from 'morgan';
 import 'dotenv/config';
-
-// import indexRoutes from './routes/index.js';
-// import usersRoutes from './routes/users.js';
-
 import errorHandler from './middlewares/errorHandler.js';
 import router from "./routes/index.js";
 
@@ -24,11 +20,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(process.cwd(), 'public')));
 
-// app.use('/', indexRoutes);
-// app.use('/users', usersRoutes);
-
 app.use(router);
-
 
 app.use(errorHandler.notFound);
 app.use(errorHandler.errors);
